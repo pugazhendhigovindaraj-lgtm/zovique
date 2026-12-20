@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zorvique Technologies — Engineering Digital Excellence</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Montserrat & Cinzel for luxury geometric headings, Inter for crisp body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            charcoal: {
+              900: '#0a0a0a',
+              800: '#0e0e0e',
+              700: '#141414',
+              600: '#1c1c1c',
+            },
+            champagne: {
+              light: '#f3e7d9',
+              DEFAULT: '#e6d5c3',
+              gold: '#d4b996',
+              bronze: '#c5a47e',
+              dark: '#8f7250',
+            },
+            copper: {
+              flare: '#ff944d',
+              DEFAULT: '#d97736',
+              glow: 'rgba(255, 148, 77, 0.25)',
+            },
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Styling */
+    body {
+      background-color: #050505;
+      color: #e6d5c3;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Metallic Gold Gradient Text */
+    .text-metallic {
+      background: linear-gradient(135deg, #f3e7d9 0%, #d4b996 45%, #c5a47e 70%, #8f7250 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Subtle Copper-Gold Light Streak inspired by the ZQ logo */
+    .light-streak-bg {
+      position: relative;
+      overflow: hidden;
+    }
+    .light-streak-line {
+      position: absolute;
+      width: 140%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(230, 213, 195, 0.15) 20%,
+        rgba(255, 148, 77, 0.85) 50%,
+        rgba(230, 213, 195, 0.2) 80%,
+        transparent 100%
+      );
+      box-shadow: 0 0 18px 2px rgba(255, 148, 77, 0.35);
+      transform: rotate(-22deg);
+      pointer-events: none;
+      animation: streakPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes streakPulse {
+      0% {
+        opacity: 0.45;
+        transform: rotate(-22deg) translateY(0px);
+      }
+      100% {
+        opacity: 0.9;
+        transform: rotate(-22deg) translateY(-10px);
+      }
+    }
+
+    /* Arc metallic ambient shapes */
+    .ambient-arc {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(212, 185, 150, 0.08) 0%, rgba(5, 5, 5, 0) 68%);
+      border: 1px solid rgba(212, 185, 150, 0.12);
+      pointer-events: none;
+    }
+
+    /* Glassmorphic Luxury Cards with Fine Metallic Border */
+    .lux-card {
+      background: linear-gradient(145deg, rgba(20, 20, 20, 0.92) 0%, rgba(10, 10, 10, 0.95) 100%);
+      border: 1px solid rgba(212, 185, 150, 0.14);
+      backdrop-filter: blur(12px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .lux-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 148, 77, 0.45), transparent 40%, rgba(212, 185, 150, 0.25));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .lux-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 25px -5px rgba(255, 148, 77, 0.12);
+      border-color: rgba(255, 148, 77, 0.35);
+    }
+    .lux-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Primary Champagne-Gold Button */
+    .btn-primary {
+      background: linear-gradient(135deg, #e6d5c3 0%, #c5a47e 100%);
+      color: #050505;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(212, 185, 150, 0.18);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #f3e7d9 0%, #d97736 100%);
+      color: #050505;
+      box-shadow: 0 6px 26px rgba(255, 148, 77, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* Secondary Outline Button */
+    .btn-secondary {
+      background: rgba(20, 20, 20, 0.6);
+      border: 1px solid rgba(212, 185, 150, 0.35);
+      color: #e6d5c3;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      border-color: #ff944d;
+      color: #ffffff;
+      background: rgba(255, 148, 77, 0.08);
+      box-shadow: 0 0 18px rgba(255, 148, 77, 0.18);
+    }
+
+    /* Navigation Active Underline */
+    .nav-link {
+      position: relative;
+      letter-spacing: 0.14em;
+      transition: color 0.25s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 1.5px;
+      background: linear-gradient(90deg, #ff944d, #e6d5c3);
+      transition: width 0.3s ease;
+    }
+    .nav-link.active,
+    .nav-link:hover {
+      color: #f3e7d9;
+    }
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Subtle Divider Line */
+    .lux-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 185, 150, 0.35), rgba(255, 148, 77, 0.45), rgba(212, 185, 150, 0.35), transparent);
+    }
+
+    /* View Transition Animation */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .page-view.active {
+      display: block;
+      animation: pageFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(5, 5, 5, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b241c;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c5a47e;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-champagne antialiased selection:bg-copper/30 selection:text-white">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 border-b border-champagne-gold/15 bg-obsidian/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Monogram + Wordmark -->
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="group flex items-center gap-3 text-left focus:outline-none"
+        aria-label="Go to Zorvique Technologies Home"
+      >
+        <!-- Custom inline SVG Monogram inspired by ZQ -->
+        <svg class="h-10 w-12 shrink-0" viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="zqGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3e7d9" />
+              <stop offset="45%" stop-color="#d4b996" />
+              <stop offset="100%" stop-color="#8f7250" />
+            </linearGradient>
+            <linearGradient id="zqFlare" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(255,148,77,0)" />
+              <stop offset="50%" stop-color="#ff944d" />
+              <stop offset="100%" stop-color="#f3e7d9" />
+            </linearGradient>
+          </defs>
+          <!-- Stylized Z -->
+          <path d="M12 16 H56 L22 54 H58" stroke="url(#zqGold)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="bevel" />
+          <!-- Stylized Q -->
+          <circle cx="76" cy="36" r="20" stroke="url(#zqGold)" stroke-width="6" />
+          <path d="M74 44 C86 44 92 56 108 58" stroke="url(#zqGold)" stroke-width="6" stroke-linecap="round" />
+          <!-- Diagonal Copper-Amber Light Streak -->
+          <line x1="16" y1="62" x2="106" y2="10" stroke="url(#zqFlare)" stroke-width="2" />
+          <circle cx="62" cy="35" r="2" fill="#ff944d" opacity="0.9" />
+        </svg>
+
+        <div class="leading-tight">
+          <span class="block font-display text-sm font-semibold tracking-[0.28em] text-metallic sm:text-base">
+            ZORVIQUE
+          </span>
+          <span class="block text-[9px] font-medium tracking-[0.38em] text-champagne-gold/75 uppercase">
+            Technologies
+          </span>
+        </div>
+      </button>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link active text-xs font-medium uppercase text-champagne/75">
+          Home
+        </button>
+        <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-link text-xs font-medium uppercase text-champagne/75">
+          About
+        </button>
+        <button type="button" data-nav="services" onclick="navigateTo('services')" class="nav-link text-xs font-medium uppercase text-champagne/75">
+          Services
+        </button>
+        <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-link text-xs font-medium uppercase text-champagne/75">
+          Contact
+        </button>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="navigateTo('contact')"
+          class="btn-primary hidden rounded-full px-5 py-2 text-[11px] uppercase md:inline-flex items-center gap-2"
+        >
+          <span>Get a Quote</span>
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-champagne-gold/25 bg-charcoal-800 text-champagne hover:border-copper-flare md:hidden"
+          aria-label="Toggle Menu"
+        >
+          <svg id="hamburgerIcon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden border-t border-champagne-gold/15 bg-charcoal-900/98 px-4 pb-5 pt-3 md:hidden">
+      <div class="flex flex-col space-y-2">
+        <button type="button" data-nav-mobile="home" onclick="navigateTo('home')" class="rounded-lg px-4 py-3 text-left text-xs font-medium uppercase tracking-[0.2em] text-champagne hover:bg-charcoal-700">
+          Home
+        </button>
+        <button type="button" data-nav-mobile="about" onclick="navigateTo('about')" class="rounded-lg px-4 py-3 text-left text-xs font-medium uppercase tracking-[0.2em] text-champagne hover:bg-charcoal-700">
+          About
+        </button>
+        <button type="button" data-nav-mobile="services" onclick="navigateTo('services')" class="rounded-lg px-4 py-3 text-left text-xs font-medium uppercase tracking-[0.2em] text-champagne hover:bg-charcoal-700">
+          Services
+        </button>
+        <button type="button" data-nav-mobile="contact" onclick="navigateTo('contact')" class="rounded-lg px-4 py-3 text-left text-xs font-medium uppercase tracking-[0.2em] text-champagne hover:bg-charcoal-700">
+          Contact
+        </button>
+        <button type="button" onclick="navigateTo('contact')" class="btn-primary mt-2 rounded-full px-5 py-3 text-center text-xs uppercase">
+          Get a Quote
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="min-h-screen">
+
+    <!-- ==================== VIEW 1: HOME PAGE ==================== -->
+    <section id="view-home" class="page-view active">
+      <!-- Hero Section -->
+      <div class="light-streak-bg relative flex min-h-[82vh] items-center justify-center px-4 py-20 sm:px-6 lg:px-8">
+        <!-- Ambient Metallic Arcs -->
+        <div class="ambient-arc -left-40 -top-40 h-[460px] w-[460px]"></div>
+        <div class="ambient-arc -bottom-56 -right-32 h-[540px] w-[540px]"></div>
+        <!-- Diagonal Warm Copper Light Streak -->
+        <div class="light-streak-line left-[-20%] top-[48%]"></div>
+
+        <div class="relative z-10 mx-auto max-w-4xl text-center">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-champagne-gold/25 bg-charcoal-800/80 px-4 py-1.5 backdrop-blur-md">
+            <span class="h-1.5 w-1.5 rounded-full bg-copper-flare shadow-[0_0_8px_#ff944d]"></span>
+            <span class="text-[11px] font-medium uppercase tracking-[0.24em] text-champagne-gold">
+              Luxury Digital Engineering
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl font-semibold leading-tight tracking-[0.06em] text-white sm:text-5xl lg:text-6xl">
+            Engineering <span class="text-metallic">Digital Excellence.</span>
+          </h1>
+
+          <p class="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-champagne/75 sm:text-lg">
+            Zorvique Technologies builds scalable web platforms, intuitive mobile apps, and growth-driven digital strategies tailored for ambitious brands.
+          </p>
+
+          <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <button
+              type="button"
+              onclick="navigateTo('services')"
+              class="btn-primary w-full rounded-full px-8 py-3.5 text-xs uppercase sm:w-auto"
+            >
+              Explore Services
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo('contact')"
+              class="btn-secondary w-full rounded-full px-8 py-3.5 text-xs uppercase sm:w-auto"
+            >
+              Start a Project
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="border-y border-champagne-gold/15 bg-charcoal-900/70 backdrop-blur-md">
+        <div class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4 lg:px-8">
+          <div class="text-center">
+            <div class="font-display text-2xl font-semibold tracking-wider text-metallic sm:text-3xl">2+</div>
+            <div class="mt-1 text-xs uppercase tracking-[0.16em] text-champagne/60">Featured Projects</div>
+          </div>
+          <div class="text-center">
+            <div class="font-display text-2xl font-semibold tracking-wider text-metallic sm:text-3xl">4</div>
+            <div class="mt-1 text-xs uppercase tracking-[0.16em] text-champagne/60">Core Services</div>
+          </div>
+          <div class="text-center">
+            <div class="font-display text-2xl font-semibold tracking-wider text-metallic sm:text-3xl">100%</div>
+            <div class="mt-1 text-xs uppercase tracking-[0.16em] text-champagne/60">Client-Focused</div>
+          </div>
+          <div class="text-center">
+            <div class="font-display text-2xl font-semibold tracking-wider text-metallic sm:text-3xl">Modern</div>
+            <div class="mt-1 text-xs uppercase tracking-[0.16em] text-champagne/60">Tech Stack</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Projects Section ("Our Work") -->
+      <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div class="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-[0.28em] text-copper-flare">Portfolio</p>
+            <h2 class="mt-2 font-display text-3xl font-semibold tracking-[0.06em] text-white sm:text-4xl">
+              Our <span class="text-metallic">Work</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-champagne/65">
+            Selected flagship initiatives showcasing our craftsmanship. Full project descriptions are ready to be uploaded.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Project 1: RehabSense -->
+          <div class="lux-card flex flex-col justify-between rounded-2xl p-7">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-full border border-copper-flare/35 bg-copper/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-copper-flare">
+                  Featured Project 01
+                </span>
+                <span class="font-display text-xs text-champagne-gold/50">01</span>
+              </div>
+
+              <!-- Subtle Abstract Icon Banner -->
+              <div class="mt-6 flex h-28 items-center justify-center rounded-xl border border-champagne-gold/10 bg-obsidian/70">
+                <svg class="h-12 w-12 text-champagne-gold/80" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h2l1.5-3 2 6 1.5-3H16" />
+                </svg>
+              </div>
+
+              <h3 class="mt-6 font-display text-2xl font-semibold tracking-wide text-white">RehabSense</h3>
+              <p class="mt-3 rounded-lg border border-dashed border-champagne-gold/20 bg-charcoal-900/60 p-3 text-xs italic leading-relaxed text-champagne/65">
+                Project description coming soon — ready for your upload.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onclick="openProjectModal('rehabsense')"
+              class="btn-secondary mt-6 w-full rounded-xl py-2.5 text-xs font-medium uppercase"
+            >
+              View Details
+            </button>
+          </div>
+
+          <!-- Project 2: Webbugx -->
+          <div class="lux-card flex flex-col justify-between rounded-2xl p-7">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-full border border-copper-flare/35 bg-copper/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-copper-flare">
+                  Featured Project 02
+                </span>
+                <span class="font-display text-xs text-champagne-gold/50">02</span>
+              </div>
+
+              <!-- Subtle Abstract Icon Banner -->
+              <div class="mt-6 flex h-28 items-center justify-center rounded-xl border border-champagne-gold/10 bg-obsidian/70">
+                <svg class="h-12 w-12 text-champagne-gold/80" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9.5L12 7l2.5 2.5M9.5 13.5L12 11l2.5 2.5" />
+                </svg>
+              </div>
+
+              <h3 class="mt-6 font-display text-2xl font-semibold tracking-wide text-white">Webbugx</h3>
+              <p class="mt-3 rounded-lg border border-dashed border-champagne-gold/20 bg-charcoal-900/60 p-3 text-xs italic leading-relaxed text-champagne/65">
+                Project description coming soon — ready for your upload.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onclick="openProjectModal('webbugx')"
+              class="btn-secondary mt-6 w-full rounded-xl py-2.5 text-xs font-medium uppercase"
+            >
+              View Details
+            </button>
+          </div>
+
+          <!-- Placeholder Card 3: More Projects Coming Soon -->
+          <div class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-champagne-gold/30 bg-charcoal-900/40 p-7 text-center transition hover:border-copper-flare/50">
+            <div class="flex h-14 w-14 items-center justify-center rounded-full border border-champagne-gold/25 bg-charcoal-800 text-copper-flare">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-medium tracking-wide text-champagne-light">
+              + More Projects Coming Soon
+            </h3>
+            <p class="mt-2 max-w-xs text-xs leading-relaxed text-champagne/55">
+              We are constantly partnering with visionary teams to build what is next. Your project could be featured here.
+            </p>
+            <button
+              type="button"
+              onclick="navigateTo('contact')"
+              class="mt-6 text-xs font-medium uppercase tracking-[0.16em] text-copper-flare hover:text-champagne-light"
+            >
+              Start Your Build →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Services Preview Strip -->
+      <div class="border-t border-champagne-gold/10 bg-charcoal-900/40 py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-[0.28em] text-copper-flare">Capabilities</p>
+              <h2 class="mt-2 font-display text-3xl font-semibold tracking-[0.06em] text-white">
+                Core <span class="text-metallic">Services</span>
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="navigateTo('services')"
+              class="text-xs font-medium uppercase tracking-[0.18em] text-champagne-gold hover:text-copper-flare"
+            >
+              View All Services →
+            </button>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <button type="button" onclick="navigateTo('services')" class="lux-card rounded-xl p-6 text-left">
+              <div class="text-xs uppercase tracking-[0.2em] text-copper-flare">01</div>
+              <h3 class="mt-3 font-display text-base font-semibold text-white">Web Services</h3>
+              <p class="mt-1.5 text-xs text-champagne/60">Scalable sites, web apps & cloud APIs.</p>
+            </button>
+            <button type="button" onclick="navigateTo('services')" class="lux-card rounded-xl p-6 text-left">
+              <div class="text-xs uppercase tracking-[0.2em] text-copper-flare">02</div>
+              <h3 class="mt-3 font-display text-base font-semibold text-white">Mobile App Dev</h3>
+              <p class="mt-1.5 text-xs text-champagne/60">iOS, Android & cross-platform experiences.</p>
+            </button>
+            <button type="button" onclick="navigateTo('services')" class="lux-card rounded-xl p-6 text-left">
+              <div class="text-xs uppercase tracking-[0.2em] text-copper-flare">03</div>
+              <h3 class="mt-3 font-display text-base font-semibold text-white">Digital Marketing</h3>
+              <p class="mt-1.5 text-xs text-champagne/60">SEO, PPC, social growth & analytics.</p>
+            </button>
+            <button type="button" onclick="navigateTo('services')" class="lux-card rounded-xl p-6 text-left">
+              <div class="text-xs uppercase tracking-[0.2em] text-copper-flare">04</div>
+              <h3 class="mt-3 font-display text-base font-semibold text-white">Digital Strategy</h3>
+              <p class="mt-1.5 text-xs text-champagne/60">Roadmapping, positioning & CRO.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ABOUT PAGE ==================== -->
+    <section id="view-about" class="page-view">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <!-- Header -->
+        <div class="max-w-3xl">
+          <p class="text-xs font-medium uppercase tracking-[0.28em] text-copper-flare">About Zorvique</p>
+          <h1 class="mt-3 font-display text-4xl font-semibold tracking-[0.05em] text-white sm:text-5xl">
+            Precision Meets <span class="text-metallic">Digital Artistry.</span>
+          </h1>
+          <p class="mt-6 text-base font-light leading-relaxed text-champagne/75">
+            Zorvique Technologies is a modern technology startup dedicated to crafting high-impact digital products. We combine clean engineering with refined aesthetics to help startups and enterprises launch faster, scale seamlessly, and stand out in competitive markets.
+          </p>
+        </div>
+
+        <div class="lux-divider my-14"></div>
+
+        <!-- Vision & Mission -->
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="lux-card rounded-2xl p-8">
+            <span class="text-xs font-medium uppercase tracking-[0.22em] text-copper-flare">Our Vision</span>
+            <h2 class="mt-3 font-display text-2xl font-semibold text-white">Shaping Tomorrow's Digital Standard</h2>
+            <p class="mt-4 text-sm leading-relaxed text-champagne/70">
+              To be a globally trusted technology partner known for delivering reliable, intuitive, and future-ready software that elevates human experience and drives measurable business growth.
+            </p>
+          </div>
+          <div class="lux-card rounded-2xl p-8">
+            <span class="text-xs font-medium uppercase tracking-[0.22em] text-copper-flare">Our Mission</span>
+            <h2 class="mt-3 font-display text-2xl font-semibold text-white">Turning Bold Ideas Into Reality</h2>
+            <p class="mt-4 text-sm leading-relaxed text-champagne/70">
+              To empower founders and organizations with tailored web platforms, mobile applications, and data-backed digital strategies—built with transparency, agility, and obsessive attention to detail.
+            </p>
+          </div>
+        </div>
+
+        <!-- Core Values Grid -->
+        <div class="mt-20">
+          <div class="mb-10">
+            <p class="text-xs font-medium uppercase tracking-[0.28em] text-copper-flare">Principles</p>
+            <h2 class="mt-2 font-display text-3xl font-semibold text-white">
+              Core <span class="text-metallic">Values</span>
+            </h2>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="lux-card rounded-2xl p-6">
+              <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-champagne-gold/25 bg-obsidian text-champagne-gold">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-white">Innovation</h3>
+              <p class="mt-2 text-xs leading-relaxed text-champagne/65">
+                Adopting modern architectures and forward-thinking solutions that keep you ahead of the curve.
+              </p>
+            </div>
+            <div class="lux-card rounded-2xl p-6">
+              <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-champagne-gold/25 bg-obsidian text-champagne-gold">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-white">Precision Engineering</h3>
+              <p class="mt-2 text-xs leading-relaxed text-champagne/65">
+                Clean, maintainable, and thoroughly tested codebases designed for speed and long-term scale.
+              </p>
+            </div>
+            <div class="lux-card rounded-2xl p-6">
+              <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-champagne-gold/25 bg-obsidian text-champagne-gold">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-white">User-Centric Design</h3>
+              <p class="mt-2 text-xs leading-relaxed text-champagne/65">
+                Crafting effortless, accessible interfaces that delight users across every screen size.
+              </p>
+            </div>
+            <div class="lux-card rounded-2xl p-6">
+              <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-champagne-gold/25 bg-obsidian text-champagne-gold">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-white">Strategic Growth</h3>
+              <p class="mt-2 text-xs leading-relaxed text-champagne/65">
+                Aligning every technical decision with your commercial goals and long-term ROI.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Our Process Timeline -->
+        <div class="mt-20">
+          <div class="mb-10">
+            <p class="text-xs font-medium uppercase tracking-[0.28em] text-copper-flare">Methodology</p>
+            <h2 class="mt-2 font-display text-3xl font-semibold text-white">
+              Our <span class="text-metallic">Process</span>
+            </h2>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-4">
+            <div class="rounded-2xl border border-champagne-gold/15 bg-charcoal-800/70 p-6">
+              <div class="font-display text-3xl font-semibold text-metallic">01</div>
+              <h3 class="mt-3 font-display text-base font-semibold text-white">Discovery & Strategy</h3>
+              <p class="mt-2 text-xs leading-relaxed text-champagne/65">
+                We align on your objectives, audience, technical requirements, and product roadmap.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-champagne-gold/15 bg-charcoal-800/70 p-6">
+              <div class="font-display text-3xl font-semibold text-metallic">02</div>
+              <h3 class="mt-3 font-display text-base font-semibold text-white">Design & Prototyping</h3>
+              <p class="mt-2 text-xs leading-relaxed text-champagne/65">
+                Wireframes and high-fidelity UI prototypes focused on luxury aesthetics and usability.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-champagne-gold/15 bg-charcoal-800/70 p-6">
+              <div class="font-display text-3xl font-semibold text-metallic">03</div>
+              <h3 class="mt-3 font-display text-base font-semibold text-white">Development & Testing</h3>
+              <p class="mt-2 text-xs leading-relaxed text-champagne/65">
+                Agile engineering backed by rigorous QA, performance tuning, and security checks.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-champagne-gold/15 bg-charcoal-800/70 p-6">
+              <div class="font-display text-3xl font-semibold text-metallic">04</div>
+              <h3 class="mt-3 font-display text-base font-semibold text-white">Launch & Scale</h3>
+              <p class="mt-2 text-xs leading-relaxed text-champagne/65">
+                Smooth deployment, ongoing optimization, marketing support, and continuous growth.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SERVICES PAGE ==================== -->
+    <section id="view-services" class="page-view">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-xs font-medium uppercase tracking-[0.28em] text-copper-flare">What We Do</p>
+          <h1 class="mt-3 font-display text-4xl font-semibold tracking-[0.05em] text-white sm:text-5xl">
+            Our <span class="text-metallic">Services</span>
+          </h1>
+          <p class="mt-5 text-base font-light leading-relaxed text-champagne/75">
+            End-to-end digital solutions designed to build your product, elevate your brand, and accelerate measurable growth.
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-7 md:grid-cols-2">
+          <!-- Service 1: Web Services -->
+          <div class="lux-card flex flex-col justify-between rounded-2xl p-8">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-champagne-gold/25 bg-obsidian text-champagne-gold">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs tracking-widest text-champagne-gold/50">01</span>
+              </div>
+              <h2 class="mt-6 font-display text-2xl font-semibold text-white">Web Services</h2>
+              <p class="mt-3 text-sm leading-relaxed text-champagne/70">
+                High-performance websites and full-stack web applications engineered for speed, security, and seamless user engagement across every device.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-champagne/80">
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Custom websites & responsive UI/UX</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Full-stack web applications & SaaS</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>E-commerce platforms & payment integration</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>API architecture & cloud deployment</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="requestService('Web Services')"
+              class="btn-primary mt-8 w-full rounded-xl py-3 text-xs uppercase"
+            >
+              Request Web Services
+            </button>
+          </div>
+
+          <!-- Service 2: Mobile App Development -->
+          <div class="lux-card flex flex-col justify-between rounded-2xl p-8">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-champagne-gold/25 bg-obsidian text-champagne-gold">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs tracking-widest text-champagne-gold/50">02</span>
+              </div>
+              <h2 class="mt-6 font-display text-2xl font-semibold text-white">Mobile App Development</h2>
+              <p class="mt-3 text-sm leading-relaxed text-champagne/70">
+                Fluid, intuitive mobile experiences built to perform flawlessly on both iOS and Android—taking your idea from prototype to app stores.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-champagne/80">
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>iOS & Android native applications</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Cross-platform development (Flutter / React Native)</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Performance optimization & offline support</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>App Store & Play Store deployment</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="requestService('Mobile App Development')"
+              class="btn-primary mt-8 w-full rounded-xl py-3 text-xs uppercase"
+            >
+              Request Mobile App Dev
+            </button>
+          </div>
+
+          <!-- Service 3: Digital Marketing -->
+          <div class="lux-card flex flex-col justify-between rounded-2xl p-8">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-champagne-gold/25 bg-obsidian text-champagne-gold">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs tracking-widest text-champagne-gold/50">03</span>
+              </div>
+              <h2 class="mt-6 font-display text-2xl font-semibold text-white">Digital Marketing</h2>
+              <p class="mt-3 text-sm leading-relaxed text-champagne/70">
+                Targeted growth campaigns that amplify your brand visibility, attract qualified leads, and turn audiences into loyal customers.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-champagne/80">
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Search Engine Optimization (SEO)</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Social media marketing & brand growth</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Paid advertising & PPC campaigns</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Content strategy & performance analytics</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="requestService('Digital Marketing')"
+              class="btn-primary mt-8 w-full rounded-xl py-3 text-xs uppercase"
+            >
+              Request Digital Marketing
+            </button>
+          </div>
+
+          <!-- Service 4: Digital Strategy -->
+          <div class="lux-card flex flex-col justify-between rounded-2xl p-8">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-champagne-gold/25 bg-obsidian text-champagne-gold">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <span class="font-display text-xs tracking-widest text-champagne-gold/50">04</span>
+              </div>
+              <h2 class="mt-6 font-display text-2xl font-semibold text-white">Digital Strategy</h2>
+              <p class="mt-3 text-sm leading-relaxed text-champagne/70">
+                Actionable consulting and product roadmapping that align your technology investments with long-term market leadership.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-champagne/80">
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Product roadmapping & MVP planning</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Brand positioning & competitive analysis</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Digital transformation consulting</li>
+                <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-copper-flare"></span>Conversion rate optimization (CRO)</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="requestService('Digital Strategy')"
+              class="btn-primary mt-8 w-full rounded-xl py-3 text-xs uppercase"
+            >
+              Request Digital Strategy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: CONTACT PAGE ==================== -->
+    <section id="view-contact" class="page-view">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-12">
+          <!-- Left Column: Info -->
+          <div class="lg:col-span-5">
+            <p class="text-xs font-medium uppercase tracking-[0.28em] text-copper-flare">Get In Touch</p>
+            <h1 class="mt-3 font-display text-4xl font-semibold tracking-[0.05em] text-white sm:text-5xl">
+              Let's Build Something <span class="text-metallic">Extraordinary.</span>
+            </h1>
+            <p class="mt-5 text-sm leading-relaxed text-champagne/70">
+              Have a project in mind or want to discuss how Zorvique Technologies can elevate your digital presence? Send us a message and our team will respond promptly.
+            </p>
+
+            <div class="mt-10 space-y-5">
+              <div class="flex items-start gap-4 rounded-xl border border-champagne-gold/15 bg-charcoal-800/70 p-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-champagne-gold/25 bg-obsidian text-copper-flare">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-[0.18em] text-champagne/55">Email</div>
+                  <div class="mt-0.5 text-sm font-medium text-champagne-light">hello@zorviquetechnologies.com</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 rounded-xl border border-champagne-gold/15 bg-charcoal-800/70 p-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-champagne-gold/25 bg-obsidian text-copper-flare">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-[0.18em] text-champagne/55">Location</div>
+                  <div class="mt-0.5 text-sm font-medium text-champagne-light">India · Serving Clients Globally</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 rounded-xl border border-champagne-gold/15 bg-charcoal-800/70 p-4">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-champagne-gold/25 bg-obsidian text-copper-flare">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-[0.18em] text-champagne/55">Business Hours</div>
+                  <div class="mt-0.5 text-sm font-medium text-champagne-light">Mon – Sat · 9:30 AM – 6:30 PM IST</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="mt-8 flex items-center gap-3">
+              <a href="javascript:void(0)" onclick="showToast('LinkedIn profile link ready to connect.')" class="flex h-10 w-10 items-center justify-center rounded-lg border border-champagne-gold/20 bg-charcoal-800 text-champagne/75 transition hover:border-copper-flare hover:text-white" aria-label="LinkedIn">
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </a>
+              <a href="javascript:void(0)" onclick="showToast('X / Twitter profile link ready to connect.')" class="flex h-10 w-10 items-center justify-center rounded-lg border border-champagne-gold/20 bg-charcoal-800 text-champagne/75 transition hover:border-copper-flare hover:text-white" aria-label="X">
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="javascript:void(0)" onclick="showToast('Instagram profile link ready to connect.')" class="flex h-10 w-10 items-center justify-center rounded-lg border border-champagne-gold/20 bg-charcoal-800 text-champagne/75 transition hover:border-copper-flare hover:text-white" aria-label="Instagram">
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Form -->
+          <div class="lg:col-span-7">
+            <div class="lux-card rounded-2xl p-7 sm:p-10">
+              <h2 class="font-display text-2xl font-semibold text-white">Send an Inquiry</h2>
+              <p class="mt-1.5 text-xs text-champagne/60">Tell us about your vision and we'll get back within 24 hours.</p>
+
+              <form id="contactForm" onsubmit="handleFormSubmit(event)" class="mt-7 space-y-5">
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="name" class="mb-2 block text-xs uppercase tracking-[0.14em] text-champagne/75">Full Name</label>
+                    <input
+                      type="text"
+                      id="name"
+                      required
+                      placeholder="Your name"
+                      class="w-full rounded-xl border border-champagne-gold/20 bg-obsidian/80 px-4 py-3 text-sm text-white placeholder-champagne/30 outline-none transition focus:border-copper-flare"
+                    />
+                  </div>
+                  <div>
+                    <label for="email" class="mb-2 block text-xs uppercase tracking-[0.14em] text-champagne/75">Email Address</label>
+                    <input
+                      type="email"
+                      id="email"
+                      required
+                      placeholder="you@company.com"
+                      class="w-full rounded-xl border border-champagne-gold/20 bg-obsidian/80 px-4 py-3 text-sm text-white placeholder-champagne/30 outline-none transition focus:border-copper-flare"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="serviceSelect" class="mb-2 block text-xs uppercase tracking-[0.14em] text-champagne/75">Service Needed</label>
+                  <select
+                    id="serviceSelect"
+                    class="w-full rounded-xl border border-champagne-gold/20 bg-obsidian/80 px-4 py-3 text-sm text-white outline-none transition focus:border-copper-flare"
+                  >
+                    <option value="Project Inquiry">General Project Inquiry</option>
+                    <option value="Web Services">Web Services</option>
+                    <option value="Mobile App Development">Mobile App Development</option>
+                    <option value="Digital Marketing">Digital Marketing</option>
+                    <option value="Digital Strategy">Digital Strategy</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="message" class="mb-2 block text-xs uppercase tracking-[0.14em] text-champagne/75">Project Details</label>
+                  <textarea
+                    id="message"
+                    rows="4"
+                    required
+                    placeholder="Briefly describe your goals, timeline, or requirements..."
+                    class="w-full rounded-xl border border-champagne-gold/20 bg-obsidian/80 px-4 py-3 text-sm text-white placeholder-champagne/30 outline-none transition focus:border-copper-flare"
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary w-full rounded-xl py-3.5 text-xs uppercase">
+                  Submit Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-champagne-gold/15 bg-charcoal-900">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+          <div class="font-display text-lg font-semibold tracking-[0.26em] text-metallic">
+            ZORVIQUE
+          </div>
+          <div class="text-[10px] tracking-[0.38em] text-champagne-gold/65 uppercase">
+            Technologies
+          </div>
+          <p class="mt-4 max-w-sm text-xs leading-relaxed text-champagne/60">
+            Engineering scalable web platforms, intuitive mobile apps, and growth-driven digital strategies with luxury precision.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-light">Quick Links</h4>
+          <ul class="mt-4 space-y-2.5 text-xs text-champagne/65">
+            <li><button type="button" onclick="navigateTo('home')" class="hover:text-copper-flare">Home</button></li>
+            <li><button type="button" onclick="navigateTo('about')" class="hover:text-copper-flare">About</button></li>
+            <li><button type="button" onclick="navigateTo('services')" class="hover:text-copper-flare">Services</button></li>
+            <li><button type="button" onclick="navigateTo('contact')" class="hover:text-copper-flare">Contact</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-light">Services</h4>
+          <ul class="mt-4 space-y-2.5 text-xs text-champagne/65">
+            <li><button type="button" onclick="requestService('Web Services')" class="hover:text-copper-flare">Web Services</button></li>
+            <li><button type="button" onclick="requestService('Mobile App Development')" class="hover:text-copper-flare">Mobile App Development</button></li>
+            <li><button type="button" onclick="requestService('Digital Marketing')" class="hover:text-copper-flare">Digital Marketing</button></li>
+            <li><button type="button" onclick="requestService('Digital Strategy')" class="hover:text-copper-flare">Digital Strategy</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lux-divider my-8"></div>
+
+      <div class="flex flex-col items-center justify-between gap-3 text-center text-[11px] text-champagne/50 sm:flex-row">
+        <p>© 2026 Zorvique Technologies. All rights reserved.</p>
+        <p>Crafted for modern digital excellence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" onclick="closeProjectModal(event)">
+    <div class="lux-card relative w-full max-w-lg rounded-2xl p-7 sm:p-8" onclick="event.stopPropagation()">
+      <button
+        type="button"
+        onclick="closeProjectModal()"
+        class="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full border border-champagne-gold/25 text-champagne/70 hover:border-copper-flare hover:text-white"
+        aria-label="Close modal"
+      >
+        ✕
+      </button>
+      <span id="modalBadge" class="inline-block rounded-full border border-copper-flare/35 bg-copper/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-copper-flare">
+        Featured Project
+      </span>
+      <h3 id="modalTitle" class="mt-4 font-display text-3xl font-semibold text-white">Project Title</h3>
+      <div class="mt-5 rounded-xl border border-dashed border-champagne-gold/25 bg-obsidian/80 p-5">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-champagne-gold/80">Description Slot</p>
+        <p id="modalDesc" class="mt-2 text-sm leading-relaxed text-champagne/70">
+          Your full project description, key features, tech stack, and impact metrics will live right here once uploaded.
+        </p>
+      </div>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <button type="button" onclick="closeProjectModal(); navigateTo('contact');" class="btn-primary flex-1 rounded-xl py-3 text-xs uppercase">
+          Discuss a Similar Project
+        </button>
+        <button type="button" onclick="closeProjectModal()" class="btn-secondary rounded-xl px-6 py-3 text-xs uppercase">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-6 opacity-0 transition-all duration-300">
+    <div class="flex items-center gap-3 rounded-xl border border-copper-flare/40 bg-charcoal-800/95 px-5 py-3.5 shadow-2xl backdrop-blur-xl">
+      <span class="h-2 w-2 rounded-full bg-copper-flare shadow-[0_0_8px_#ff944d]"></span>
+      <span id="toastMessage" class="text-xs font-medium text-champagne-light">Message sent successfully!</span>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    const projectData = {
+      rehabsense: {
+        badge: 'Featured Project 01',
+        title: 'RehabSense',
+        desc: 'RehabSense description coming soon — ready for your upload. Share your project overview, problem statement, key features, and tech stack, and this section can be updated immediately.'
+      },
+      webbugx: {
+        badge: 'Featured Project 02',
+        title: 'Webbugx',
+        desc: 'Webbugx description coming soon — ready for your upload. Share your project overview, problem statement, key features, and tech stack, and this section can be updated immediately.'
+      }
+    };
+
+    function navigateTo(viewName) {
+      // Hide all views
+      document.querySelectorAll('.page-view').forEach((el) => el.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      // Update desktop nav active states
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === viewName);
+      });
+
+      // Close mobile menu if open
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+      }
+
+      // Scroll smoothly to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('hidden');
+    }
+
+    function requestService(serviceName) {
+      const select = document.getElementById('serviceSelect');
+      if (select) {
+        select.value = serviceName;
+      }
+      navigateTo('contact');
+      showToast(serviceName + ' selected in inquiry form.');
+    }
+
+    function openProjectModal(key) {
+      const data = projectData[key];
+      if (!data) return;
+      document.getElementById('modalBadge').textContent = data.badge;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalDesc').textContent = data.desc;
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const service = document.getElementById('serviceSelect').value;
+      document.getElementById('contactForm').reset();
+      showToast('Thank you, ' + (name || 'friend') + '! Your inquiry for ' + service + ' has been received.');
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-6');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-6');
+      }, 3600);
+    }
+  </script>
+</body>
+</html>
